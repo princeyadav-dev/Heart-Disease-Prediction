@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Heart Disease Prediction</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>❤️ Heart Disease Prediction</h1>
+
+        <p class="subtitle">
+            Enter Patient Information
+        </p>
+
+        <form id="predictionForm" action="/predict" method="POST">
+
+            <div class="input-group">
+
+                <label>Age</label>
+
+                <input
+                    type="number"
+                    name="Age"
+                    min="1"
+                    max="120"
+                    required>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Gender</label>
+
+                <select name="Sex" required>
+
+                    <option value="">Select</option>
+
+                    <option value="Male">Male</option>
+
+                    <option value="Female">Female</option>
+
+                </select>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Resting Blood Pressure</label>
+
+                <input
+                    type="number"
+                    name="RestingBP"
+                    required>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Cholesterol</label>
+
+                <input
+                    type="number"
+                    name="Cholesterol"
+                    required>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Fasting Blood Sugar</label>
+
+                <select name="FastingBS">
+
+                    <option value="">Select</option>
+
+                    <option value="Yes">Yes</option>
+
+                    <option value="No">No</option>
+
+                </select>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Maximum Heart Rate</label>
+
+                <input
+                    type="number"
+                    name="MaxHR"
+                    required>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Oldpeak</label>
+
+                <input
+                    type="number"
+                    step="0.1"
+                    name="Oldpeak"
+                    required>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Chest Pain Type</label>
+
+                <select name="ChestPainType">
+
+                    <option value="">Select</option>
+
+                    <option value="ASY">ASY</option>
+
+                    <option value="ATA">ATA</option>
+
+                    <option value="NAP">NAP</option>
+
+                    <option value="TA">TA</option>
+
+                </select>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Exercise Angina</label>
+
+                <select name="ExerciseAngina">
+
+                    <option value="">Select</option>
+
+                    <option value="Yes">Yes</option>
+
+                    <option value="No">No</option>
+
+                </select>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>ST Slope</label>
+
+                <select name="ST_Slope">
+
+                    <option value="">Select</option>
+
+                    <option value="Up">Up</option>
+
+                    <option value="Flat">Flat</option>
+
+                    <option value="Down">Down</option>
+
+                </select>
+
+            </div>
+
+            <button type="submit">
+
+                Predict
+
+            </button>
+
+        </form>
+
+        {% if prediction %}
+
+        <div class="result">
+
+            <h2>{{ prediction }}</h2>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
